@@ -1,0 +1,1 @@
+<div class="bar"><x-tab base="/operasional" :list="['' => 'Sewa tempat', 'gaji' => 'Gaji', 'kas' => 'Kas & biaya']" :now="$tab" :query="'bulan='.$m"/><div><select data-query="bulan" aria-label="Bulan">@foreach ($months as $x)<option value="{{ $x }}" @selected($x === $m)>{{ Fmt::month($x) }}</option>@endforeach</select>{!! $action !!}</div></div>

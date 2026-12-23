@@ -1,0 +1,10 @@
+/* Kertas struk 58 mm atau 80 mm: lebarnya mengikuti kertas yang dipilih di dialog cetak. */
+body { margin: 0; background: #e8eef0; color: #000; font: 14px/1.45 ui-monospace, Consolas, monospace; }
+main { max-width: 72mm; margin: 24px auto; padding: 6mm 4mm; background: #fff; text-align: center; }
+h1 { font-size: 18px; margin: 0; }
+table { width: 100%; border-collapse: collapse; border-block: 1px dashed #000; margin: 10px 0; text-align: left; }
+td { padding: 4px 0; vertical-align: top; } td:last-child { text-align: right; white-space: nowrap; }
+.total td { border-top: 1px dashed #000; font-weight: 700; font-size: 16px; }
+button { font: inherit; padding: 10px 24px; margin-top: 10px; }
+@page { margin: 0; }
+@media print { body { background: none; } main { margin: 0; } button { display: none; } }

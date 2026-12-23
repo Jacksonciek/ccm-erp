@@ -1,0 +1,1 @@
+<x-dialog judul="Pemberitahuan">@if ($list)<div class="list">@foreach ($list as [$text, $url])<a class="btn" href="{{ $url }}"><x-ikon n="warn"/>{{ $text }}</a>@endforeach</div>@else<p class="empty">Tidak ada yang perlu ditindaklanjuti.</p>@endif</x-dialog>

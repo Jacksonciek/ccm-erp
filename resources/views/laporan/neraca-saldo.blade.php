@@ -1,0 +1,5 @@
+@php($t = collect($r['trial'])) @php($d = $t->sum(fn ($x) => max(0, $x['close']))) @php($c = $t->sum(fn ($x) => max(0, -$x['close'])))
+<section class="card" data-report><div class="bar"><h2>Saldo semua akun</h2><x-tanda :ok="$d === $c">{{ $d === $c ? 'Debit = kredit' : 'Selisih '.Fmt::rp($d - $c) }}</x-tanda></div>
+  <div class="x"><table><thead><tr><th>Akun</th><th class="n opt">Saldo awal</th><th class="n opt">Mutasi debit</th><th class="n opt">Mutasi kredit</th><th class="n">Saldo debit</th><th class="n">Saldo kredit</th></tr></thead><tbody>
+    @foreach ($t as $x)<tr><td>{{ $accounts[$x['code']]['name'] }}<small>{{ $x['code'] }}</small></td><x-angka class="opt" :v="$x['open']"/><x-angka class="opt" :v="$x['d']"/><x-angka class="opt" :v="$x['c']"/><x-angka :v="max(0, $x['close'])"/><x-angka :v="max(0, -$x['close'])"/></tr>@endforeach
+    <tr class="grand"><td>Total</td><x-angka class="opt" :v="$t->sum('open')"/><x-angka class="opt" :v="$t->sum('d')"/><x-angka class="opt" :v="$t->sum('c')"/><x-angka :v="$d"/><x-angka :v="$c"/></tr></tbody></table></div></section>
