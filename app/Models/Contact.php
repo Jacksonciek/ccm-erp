@@ -7,9 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Contact extends Model
 {
-    protected $fillable = ['kind', 'name', 'detail', 'amount', 'biz', 'active'];
+    protected $fillable = ['kind', 'name', 'detail', 'amount', 'biz', 'active', 'leave_days'];
 
-    protected $casts = ['active' => 'boolean', 'amount' => 'integer'];
+    protected $casts = ['active' => 'boolean', 'amount' => 'integer', 'leave_days' => 'integer'];
 
     public function scopeActive(Builder $q, string $kind): void
     {

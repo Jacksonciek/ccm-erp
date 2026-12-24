@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Services\Engine;
 use App\Services\Guardian;
 use App\Services\Ledger;
+use App\Services\Rosters;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -43,6 +44,7 @@ Artisan::command('ccm:demo {--force : Tanpa bertanya lagi}', function (Engine $e
         foreach ($demo['book']['entries'] as $k => $e) {
             $ledger->store(array_diff_key($e, ['hash' => 0]), $e['hash'], $demo['flows'][$k], createdAt: $e['date'].' 09:00:00');
         }
+        Rosters::demo();
     });
     $check = $guardian->verify();
     $this->info(($check['ok'] ? 'Siap: ' : 'ADA YANG TIDAK COCOK: ').$check['count'].' transaksi contoh. Akun dan kata sandinya ada di .env (CCM_DEMO_PASSWORD).');

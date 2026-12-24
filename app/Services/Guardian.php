@@ -6,6 +6,7 @@ use App\Models\AuditLog;
 use App\Models\Entry;
 use App\Models\Item;
 use App\Models\Setting;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 
@@ -112,6 +113,7 @@ class Guardian
         File::delete([$target.'-wal', $target.'-shm']);
         File::copy($file, $target);
         DB::reconnect();
+        Artisan::call('migrate', ['--force' => true]); // cadangan lama mungkin belum punya tabel terbaru
         AuditLog::note('Pemulihan', basename($file)." ($count transaksi)");
 
         return $count;

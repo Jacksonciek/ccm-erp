@@ -12,6 +12,8 @@
 | Mesin Rust rusak | Transaksi ditolak, tidak ada yang disimpan setengah | Bangun ulang mesinnya | Ya |
 | Dua kasir menjual barang terakhir | Satu berhasil, yang lain diberi tahu stok habis | Tidak ada | Ya, 4 proses sekaligus |
 | Komputer rusak atau hilang | Ada cadangan tiap tutup shift dan tiap malam | Isi `CCM_BACKUP_COPY` **sekarang**. Tanpa itu, cadangan ikut hilang | Ya, sampai pulih |
+| Toko kosong karena yang jaga cuti | Ada pemberitahuan sehari sebelumnya | Pindahkan orang dari toko lain di menu Jadwal | Ya |
+| Karyawan berhenti, jadwalnya masih ada | Jadwal sesudah hari ini dihapus saat ia dinonaktifkan | Susun penggantinya | Ya |
 | Berkas cadangan rusak | Ditolak sebelum data sekarang disentuh | Pilih cadangan lain | Ya |
 
 ## 2. Kecurangan dan salah catat
@@ -27,6 +29,9 @@
 | Salah catat | Dibatalkan dengan jurnal balik beserta alasannya | Ya |
 | Kata sandi ditebak | Dibatasi 5 kali per menit dan tercatat di riwayat | Ya |
 | Karyawan keluar masih bisa masuk | Akun dinonaktifkan dan langsung keluar | Ya |
+| Absen atau cuti diubah diam-diam | Tiap perubahan tercatat di riwayat dengan nama pengubahnya | Ya |
+| Jam pulang lupa diisi | Ada pemberitahuan esok harinya | Ya |
+| Cuti melebihi jatah | Ditolak, tidak ada harinya yang tersimpan | Ya |
 
 **Yang tidak bisa dicegah aplikasi:** kasir menjual tanpa mencatat. Obatnya di luar aplikasi: stok opname rutin, kamera di kasir, dan kebiasaan memberi struk. Selisih opname yang berulang pada satu barang adalah tanda pertama.
 

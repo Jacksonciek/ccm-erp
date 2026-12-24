@@ -6,6 +6,7 @@ use App\Forms\Form;
 use App\Forms\OperationForms;
 use App\Forms\OwnerForms;
 use App\Forms\PurchaseForms;
+use App\Forms\RosterForms;
 use App\Forms\StockForms;
 use App\Http\Middleware\Role;
 use App\Support\RuleViolation;
@@ -23,6 +24,7 @@ class FormController
         'kontak' => [OperationForms::class, 'admin'], 'tagih' => [OperationForms::class, 'admin'], 'bayar' => [OperationForms::class, 'admin'],
         'deposit' => [OperationForms::class, 'admin'], 'pakaideposit' => [OperationForms::class, 'admin'], 'gaji' => [OperationForms::class, 'admin'],
         'kas' => [OperationForms::class, 'admin'], 'jurnal' => [OperationForms::class, 'admin'],
+        'susun' => [RosterForms::class, 'admin'], 'cuti' => [RosterForms::class, 'admin'], 'absen' => [RosterForms::class, 'admin'], 'hari' => [RosterForms::class, 'admin'], 'toko' => [RosterForms::class, 'admin'],
         // Yang bisa dipakai menutupi uang hilang hanya untuk pemilik.
         'hapus' => [OperationForms::class, 'pemilik'], 'batal' => [OwnerForms::class, 'pemilik'], 'tutupbuku' => [OwnerForms::class, 'pemilik'], 'pengguna' => [OwnerForms::class, 'pemilik'],
         'bukashift' => [OwnerForms::class, 'kasir'], 'tutupshift' => [OwnerForms::class, 'kasir'],

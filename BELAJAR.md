@@ -501,6 +501,7 @@ Selesai. Anda baru saja membuat kasir dengan pembukuan berpasangan.
 | – | [app/Services/Guardian.php](app/Services/Guardian.php) | Cadangan, pemulihan, pemeriksaan |
 | `/jual` | [app/Http/Controllers/PosController.php](app/Http/Controllers/PosController.php) | Kasir |
 | – | [app/Forms](app/Forms) | Semua isian selain kasir |
+| – | [app/Services/Rosters.php](app/Services/Rosters.php) | Aturan jadwal, cuti, dan absen (tanpa Rust, karena tidak menyentuh buku) |
 | `TokoTest` | [tests/Feature/SkenarioTerburukTest.php](tests/Feature/SkenarioTerburukTest.php) | Tes keadaan terburuk |
 | – | [tests/Feature/DataAsliTest.php](tests/Feature/DataAsliTest.php) | Hari pertama dari database kosong |
 

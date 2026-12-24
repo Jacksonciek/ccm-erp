@@ -13,7 +13,7 @@ class HalamanTest extends TestCase
 {
     public static function pages(): array
     {
-        return array_map(fn ($u) => [$u], ['/', '/kasir', '/stok', '/stok/bahan', '/stok/menu', '/beli', '/operasional', '/operasional/gaji', '/operasional/kas', '/laporan', '/laporan?periode=semua', '/laporan/neraca',
+        return array_map(fn ($u) => [$u], ['/', '/kasir', '/stok', '/stok/bahan', '/stok/menu', '/beli', '/operasional', '/operasional/gaji', '/operasional/kas', '/jadwal', '/jadwal?minggu=2020-01-01', '/jadwal?minggu=ngawur', '/jadwal/rekap', '/jadwal/rekap?bulan=2026-13', '/laporan', '/laporan?periode=semua', '/laporan/neraca',
             '/laporan/neraca?periode=2020-13', '/laporan/jurnal?periode=semua', '/laporan/buku-besar?akun=1-1200&periode=semua', '/laporan/buku-besar?akun=ngawur', '/laporan/neraca-saldo', '/laporan/arus-kas?periode=semua', '/proyeksi', '/proyeksi/terburuk?bulan=12',
             '/pengaturan', '/pemberitahuan', '/cari', '/cari?q=creative', '/cari?q=PJ-00100', '/cari?q=%25_']);
     }
@@ -28,7 +28,7 @@ class HalamanTest extends TestCase
     {
         $this->as('pemilik');
         $one = fn ($kind) => Contact::firstWhere('kind', $kind)->id;
-        $urls = ['barang', 'barang?jenis=bahan', 'barang?jenis=menu', 'opname', 'rusak', 'beli', 'kontak?jenis=penyewa', 'kontak?jenis=karyawan', 'kontak?id='.$one('pemasok'), 'tagih?id='.$one('penyewa'), 'deposit?id='.$one('penyewa'), 'gaji?id='.$one('karyawan').'&bulan=2026-01', 'kas', 'jurnal', 'pengguna', 'pengguna?id=2', 'tutupbuku', 'bukashift',
+        $urls = ['barang', 'barang?jenis=bahan', 'barang?jenis=menu', 'opname', 'rusak', 'beli', 'kontak?jenis=penyewa', 'kontak?jenis=karyawan', 'kontak?id='.$one('pemasok'), 'tagih?id='.$one('penyewa'), 'deposit?id='.$one('penyewa'), 'gaji?id='.$one('karyawan').'&bulan=2026-01', 'kas', 'jurnal', 'pengguna', 'pengguna?id=2', 'tutupbuku', 'susun', 'susun?id='.$one('karyawan'), 'cuti', 'absen', 'toko', 'toko?id=1', 'hari?id='.$one('karyawan').'&tanggal='.today()->toDateString(), 'bukashift',
             'retur?id='.Entry::firstWhere('kind', 'jual')->id, 'kembalikan?id='.Entry::firstWhere('kind', 'beli')->id, 'batal?id=5', 'sembunyikan?id=1'];
         foreach (Item::all() as $i) {
             $urls[] = "barang?id=$i->id";

@@ -378,3 +378,27 @@ td.wrap { white-space: normal; min-width: 20rem; overflow-wrap: anywhere; }
 button.tag { padding: 0; }
 @media (max-width: 700px) { .stats > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 1100px) { #toast { bottom: calc(9.4rem + env(safe-area-inset-bottom)); } }
+
+/* ───────── jadwal karyawan ───────── */
+.shops { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1.4rem; }
+.shops .card > p.bar { margin: 0; padding: .7rem 0; border-top: 1px solid var(--line); flex-wrap: nowrap; }
+.shops small { display: block; font-size: 1.22rem; color: var(--dim); } .hp { display: none !important; }
+.fields.padat { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr); }
+.week { table-layout: fixed; border-collapse: separate; border-spacing: 0 .6rem; } .week thead th:first-child { width: 15%; padding: 0; }
+.week th[scope] { font-size: 1.38rem; color: var(--ink); white-space: normal; vertical-align: middle; } .week th small { display: block; font-size: 1.22rem; font-weight: 400; color: var(--dim); }
+.week td { padding: 0 .3rem; border: 0; height: 1px; } .week td:last-child { padding-right: 0; } .week thead th:not(:first-child) { padding: 0 .9rem; } .week thead .link { display: block; font-size: 1.2rem; }
+.week thead .now { color: var(--ink); font-weight: 600; }
+.slot { width: 100%; height: 100%; min-height: 5.4rem; padding: .7rem .6rem; border-radius: 1.3rem; display: flex; flex-direction: column; justify-content: center; gap: .1rem; text-align: left; border: 1px solid transparent; transition: background .2s; }
+.slot b { font-size: 1.28rem; line-height: 1.25; font-weight: 500; overflow-wrap: anywhere; } .slot small { font-size: 1.15rem; line-height: 1.25; color: var(--dim); } .slot i { display: none; font-style: normal; font-size: 1.1rem; color: var(--dim); }
+.slot.plan { border-color: rgba(255, 255, 255, .26); background: rgba(255, 255, 255, .07); } .slot.came { background: rgba(255, 255, 255, .19); } .slot.came .st { color: var(--good); } .slot.warn .st { color: var(--bad); }
+.slot.late { border: 1px dashed var(--bad); } .slot.late .st, .slot.away b { color: var(--bad); } .slot.away { background: rgba(4, 16, 24, .30); } .slot.off b, .slot.none b { color: var(--dim); font-weight: 400; }
+button.slot:hover { background: rgba(255, 255, 255, .28); } .week .now .slot { box-shadow: 0 0 0 .15rem rgba(255, 255, 255, .7); }
+@media (max-width: 1100px) { .slot { padding: .7rem .5rem; } .slot .jam { font-size: 1.05rem; white-space: nowrap; } .shops { grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr)); } }
+@media (max-width: 700px) {
+  .hp { display: block !important; } .fields.padat { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fields.padat > :nth-child(3n+1) { grid-column: 1 / -1; }
+  .bar > .lebar > .btn { flex: 1 1 auto; }
+  .week, .week tbody { display: block; } .week thead { display: none; }
+  .week tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; padding: 1.2rem 0; border-top: 1px solid var(--line); }
+  .week th[scope] { grid-column: 1 / -1; padding: 0 0 .3rem; } .week td { padding: 0; height: auto; }
+  .slot { padding: .6rem .8rem; justify-content: flex-start; } .slot i { display: block; } .slot b { font-size: 1.22rem; }
+}

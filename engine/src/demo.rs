@@ -185,16 +185,21 @@ pub fn make(today: &str, extras: bool) -> Book {
         let recipe = x.5.iter().map(|(k, qty)| Ingredient { item_id: m.ids[k], qty: *qty }).collect();
         item(&mut m, x.0, x.0.into(), x.1, "menu", x.3, "porsi", x.2, 0, recipe);
     }
-    let people: [(&str, &str, &str, i64, &str, &str); 9] = [
+    let people: [(&str, &str, &str, i64, &str, &str); 13] = [
         ("jkt", "pemasok", "Grosir Mainan Jakarta", 0, "Jakarta", "umum"),
         ("cn", "pemasok", "Guangzhou Edu Toys", 0, "Impor", "umum"),
         ("psr", "pemasok", "Pasar & Toko Bahan", 0, "Lokal", "umum"),
         ("clc", "penyewa", "Creative Learning Centre", 3500000, "Ruang les lantai 2", "sewa"),
         ("ck", "penyewa", "Creativkids", 2500000, "Ruang kelas depan", "sewa"),
-        ("k1", "karyawan", "Karyawan Toko", 3200000, "Penjaga toko mainan", "edu"),
-        ("k2", "karyawan", "Juru Masak", 3800000, "Dapur", "nasi"),
-        ("k3", "karyawan", "Pramusaji", 3000000, "Layanan makanan", "nasi"),
-        ("k4", "karyawan", "Barista", 3300000, "Bar minuman", "booth"),
+        ("k1", "karyawan", "Rina Wulandari", 3200000, "Penjaga toko", "edu"),
+        ("k2", "karyawan", "Budi Santoso", 3800000, "Juru masak", "nasi"),
+        ("k3", "karyawan", "Sari Puspita", 3000000, "Pramusaji", "nasi"),
+        ("k4", "karyawan", "Andi Pratama", 3300000, "Barista", "booth"),
+        // Paruh waktu, baru mulai bulan ini, jadi belum punya riwayat gaji.
+        ("k5", "karyawan", "Dimas Saputra", 1500000, "Penjaga toko, paruh waktu", "edu"),
+        ("k6", "karyawan", "Maya Anggraini", 1600000, "Asisten dapur, paruh waktu", "nasi"),
+        ("k7", "karyawan", "Putri Amelia", 1400000, "Pramusaji, paruh waktu", "nasi"),
+        ("k8", "karyawan", "Rizky Ramadhan", 1500000, "Barista, paruh waktu", "booth"),
     ];
     for (n, (key, kind, name, amount, detail, biz)) in people.into_iter().enumerate() {
         let id = n as u64 + 1;

@@ -3,8 +3,8 @@
     $user = auth()->user();
     $manage = $user->manages();
     $menu = $manage
-        ? ['/' => ['Beranda', 'grid'], '/kasir' => ['Kasir', 'cart'], '/stok' => ['Stok', 'box'], '/beli' => ['Beli', 'truck'], '/operasional' => ['Operasi', 'wallet'], '/laporan' => ['Laporan', 'book'], '/proyeksi' => ['Proyeksi', 'trend']]
-        : ['/kasir' => ['Kasir', 'cart'], '/stok' => ['Stok', 'box']];
+        ? ['/' => ['Beranda', 'grid'], '/kasir' => ['Kasir', 'cart'], '/stok' => ['Stok', 'box'], '/beli' => ['Beli', 'truck'], '/operasional' => ['Operasi', 'wallet'], '/jadwal' => ['Jadwal', 'cal'], '/laporan' => ['Laporan', 'book'], '/proyeksi' => ['Proyeksi', 'trend']]
+        : ['/kasir' => ['Kasir', 'cart'], '/stok' => ['Stok', 'box'], '/jadwal' => ['Jadwal', 'cal']];
     $here = '/'.request()->segment(1);
 @endphp
 @section('body')

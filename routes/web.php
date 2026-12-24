@@ -6,6 +6,7 @@ use App\Http\Controllers\OwnerController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\RosterController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -23,6 +24,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/kasir/token', [PosController::class, 'token']);
         Route::get('/struk/{entry}', [PosController::class, 'receipt']);
         Route::get('/stok/{tab?}', [PageController::class, 'stock'])->whereIn('tab', ['bahan', 'menu']);
+        Route::get('/jadwal', [RosterController::class, 'show']);
         Route::get('/pemberitahuan', [PageController::class, 'alerts']);
         Route::get('/cari', [PageController::class, 'search']);
         // Hak tiap isian diperiksa di FormController.
@@ -34,6 +36,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/', [PageController::class, 'home']);
         Route::get('/beli', [PageController::class, 'purchases']);
         Route::get('/operasional/{tab?}', [PageController::class, 'operations'])->whereIn('tab', ['gaji', 'kas']);
+        Route::get('/jadwal/rekap', [RosterController::class, 'recap']);
         Route::get('/barang/{item}', [PageController::class, 'item']);
         Route::get('/transaksi/{entry}', [PageController::class, 'entry']);
         Route::get('/laporan/{tab?}', [ReportController::class, 'show'])->whereIn('tab', ['neraca', 'jurnal', 'buku-besar', 'neraca-saldo', 'arus-kas']);

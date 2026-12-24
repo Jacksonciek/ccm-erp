@@ -4,9 +4,11 @@ namespace App\Forms;
 
 use App\Models\AuditLog;
 use App\Models\Contact;
+use App\Models\Roster;
 use App\Models\User;
 use App\Services\Engine;
 use App\Services\Ledger;
+use App\Services\Rosters;
 use App\Support\Fmt;
 use App\Support\RuleViolation;
 use Illuminate\Http\Request;
@@ -27,6 +29,7 @@ class OperationForms
                 : ['name' => 'detail', 'label' => $kind === 'penyewa' ? 'Ruangan' : 'Jabatan', 'optional' => true, 'value' => $c?->detail],
             $kind === 'karyawan' ? ['name' => 'biz', 'label' => 'Bekerja di', 'type' => 'select', 'options' => config('ccm.units'), 'value' => $c?->biz] : null,
             $kind === 'pemasok' ? null : ['name' => 'amount', 'label' => $kind === 'penyewa' ? 'Sewa per bulan' : 'Gaji pokok per bulan', 'type' => 'money', 'value' => $c?->amount],
+            $kind === 'karyawan' ? ['name' => 'leave_days', 'label' => 'Jatah cuti per tahun', 'type' => 'select', 'optional' => true, 'options' => array_map(fn ($n) => "$n hari", range(0, 30)), 'value' => $c->leave_days ?? 12] : null,
             $c ? ['name' => 'active', 'label' => 'Status', 'type' => 'select', 'options' => ['1' => 'Aktif', '0' => 'Tidak aktif lagi'], 'value' => (string) (int) $c->active] : null,
         ], function (array $v) use ($c, $kind) {
             if ($kind !== 'pemasok' && $v['amount'] <= 0) {
@@ -37,7 +40,11 @@ class OperationForms
             }
             $before = $c?->only('name', 'detail', 'amount', 'active');
             $contact = $c ?? new Contact(['kind' => $kind]);
-            $contact->fill(['name' => $v['name'], 'detail' => $v['detail'] ?? '', 'amount' => $v['amount'] ?? 0, 'biz' => $kind === 'penyewa' ? 'sewa' : $v['biz'] ?? 'umum', 'active' => ($v['active'] ?? 1) === 1])->save();
+            $contact->fill(['name' => $v['name'], 'detail' => $v['detail'] ?? '', 'amount' => $v['amount'] ?? 0, 'biz' => $kind === 'penyewa' ? 'sewa' : $v['biz'] ?? 'umum', 'active' => ($v['active'] ?? 1) === 1, 'leave_days' => $v['leave_days'] ?? $c->leave_days ?? 12])->save();
+            if (! $contact->active) {
+                // Tanpa ini, toko terlihat ada yang jaga padahal orangnya sudah keluar.
+                Roster::where('contact_id', $contact->id)->where('date', '>', today()->toDateString())->delete();
+            }
             AuditLog::note($c ? "Ubah $kind" : "Tambah $kind", $contact->name.': '.json_encode(['sebelum' => $before, 'sesudah' => $contact->only('name', 'detail', 'amount', 'active')], JSON_UNESCAPED_UNICODE));
 
             return "$contact->name disimpan";
@@ -107,11 +114,13 @@ class OperationForms
     {
         $c = Contact::active('karyawan')->findOrFail($r->integer('id'));
         $period = $this->period($r);
+        $days = Rosters::month($period, $c->id)[$c->id] ?? [];
+        $came = implode(', ', array_map(fn ($s) => mb_strtolower(Roster::STATUS[$s])." $days[$s] hari", array_keys(array_intersect_key(Roster::STATUS, array_diff_key($days, ['jadwal' => 0, 'libur' => 0])))));
 
         return (new Form("Gaji $c->name", [
             Form::date(), Form::method(), ['name' => 'bonus', 'label' => 'Bonus / lembur', 'type' => 'money', 'optional' => true], ['name' => 'cut', 'label' => 'Potongan', 'type' => 'money', 'optional' => true],
         ], Form::posting($u, 'payroll', "Gaji $c->name dibayar", fixed: ['contact_id' => $c->id, 'period' => $period])))
-            ->with(intro: Fmt::month($period).' · gaji pokok '.Fmt::rp($c->amount), submit: 'Bayar gaji', live: 'gaji', data: ['base' => $c->amount]);
+            ->with(intro: Fmt::month($period).' · gaji pokok '.Fmt::rp($c->amount).($came ? ". Absen: $came".($days['menit'] ? ', bekerja '.Fmt::id($days['menit'] / 60, 1).' jam' : '').($days['telat'] ? ", terlambat {$days['telat']} kali" : '').'.' : ''), submit: 'Bayar gaji', live: 'gaji', data: ['base' => $c->amount]);
     }
 
     public function kas(Request $r, User $u): Form

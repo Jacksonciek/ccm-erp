@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
  * Satu isian: judul, kolom, dan apa yang terjadi saat disimpan.
  * Tampilan dan pemeriksaan data dibaca dari definisi kolom yang sama, jadi tidak bisa berbeda.
  *
- * Kolom: name, label, type (text|email|password|date|month|money|num|decimal|select|rows|lines|hidden), value, options, hint, full, optional
+ * Kolom: name, label, type (text|email|password|date|time|month|money|num|decimal|select|rows|lines|hidden), value, options, hint, full, optional, future (tanggal boleh sesudah hari ini)
  */
 class Form
 {
@@ -23,6 +23,9 @@ class Form
     public ?string $intro = null;
 
     public bool $wide = false;
+
+    /** Kelas CSS tambahan untuk susunan kolomnya. */
+    public string $grid = '';
 
     /** Nama fungsi ringkasan langsung di app.js. */
     public ?string $live = null;
@@ -98,6 +101,7 @@ class Form
             'num' => Fmt::milli($s) ?? throw new RuleViolation("$label harus berupa angka, maksimal 3 angka di belakang koma."),
             'decimal' => preg_match('/^\d{1,12}([.,]\d{1,4})?$/', $s) ? $s : throw new RuleViolation("$label harus berupa angka."),
             'date' => preg_match('/^\d{4}-\d\d-\d\d$/', $s) ? $s : throw new RuleViolation("$label tidak valid."),
+            'time' => preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $s) ? $s : throw new RuleViolation("$label tidak valid."),
             // Pilihan berupa nomor (id, 0/1) dikembalikan sebagai angka karena Rust menolak teks.
             'select' => array_key_exists($s, $f['options']) ? (ctype_digit($s) ? (int) $s : $s) : throw new RuleViolation("$label tidak ada dalam pilihan."),
             default => mb_strlen($s) <= 200 ? $s : throw new RuleViolation("$label terlalu panjang (maksimal 200 huruf)."),

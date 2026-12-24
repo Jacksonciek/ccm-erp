@@ -28,6 +28,8 @@ if not exist .env (
     php artisan ccm:demo --force || exit /b 1
   )
 )
+rem Menambah tabel baru setelah aplikasi diperbarui; data lama tidak disentuh.
+php artisan migrate --force || exit /b 1
 echo Buka http://localhost:%PORT%  (Ctrl+C untuk berhenti)
 cd public
 rem opcache menyimpan hasil terjemahan PHP di memori supaya halaman terbuka cepat.

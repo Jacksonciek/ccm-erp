@@ -1,6 +1,6 @@
 # CCM ERP
 
-Kasir, stok, pembelian, sewa, gaji, dan pembukuan berpasangan untuk Edu Creative, Nasimura, Boothcin, dan penyewa ruangan. Dibuat dengan **Laravel 12** (halaman, login, database) dan **Rust** (semua hitungan akuntansi).
+Kasir, stok, pembelian, sewa, jadwal karyawan, gaji, dan pembukuan berpasangan untuk Edu Creative, Nasimura, Boothcin, dan penyewa ruangan. Dibuat dengan **Laravel 12** (halaman, login, database) dan **Rust** (semua hitungan akuntansi).
 
 | Dokumen | Isinya |
 |---|---|
@@ -29,7 +29,7 @@ Di halaman masuk ada tombol cepat untuk tiga peran contoh:
 
 | Peran | Bisa |
 |---|---|
-| Kasir | Menjual dan melihat stok, setelah membuka shift |
+| Kasir | Menjual setelah membuka shift, melihat stok dan jadwal |
 | Admin | Semua transaksi, laporan, dan proyeksi |
 | Pemilik | Semuanya, termasuk membatalkan transaksi, tutup buku, pengguna, dan cadangan |
 
@@ -65,9 +65,20 @@ Di halaman masuk ada tombol cepat untuk tiga peran contoh:
    php artisan ccm:pemilik
    ```
 
-4. Masuk, lalu isi berurutan: setor modal (**Kas & biaya**), pemasok, barang dan bahan beserta stok awalnya, menu dan resep, penyewa, karyawan, lalu akun kasir.
+4. Masuk, lalu isi berurutan: setor modal (**Kas & biaya**), pemasok, barang dan bahan beserta stok awalnya, menu dan resep, penyewa, karyawan, lalu akun kasir. Toko dan jadwal karyawan diisi di menu **Jadwal**.
 
 Setelah `CCM_DEMO=false`, tombol masuk cepat hilang, akun contoh tidak bisa dipakai, dan perintah data contoh ditolak.
+
+## Jadwal karyawan
+
+Menu **Jadwal** menunjukkan siapa masuk di toko mana, siapa cuti, dan siapa benar-benar hadir.
+
+1. Ketuk nama toko untuk mengisi jam masuk dan pulang karyawannya. Edu Creative, Nasimura, dan Boothcin sudah ada; cabang lain lewat **Tambah toko**.
+2. **Susun jadwal**: pilih karyawan, lalu toko atau libur untuk tiap hari. Polanya diulang tiap minggu sampai tanggal terakhir. Jamnya mengikuti jam toko, kecuali Anda isi sendiri, misalnya untuk giliran sore.
+3. **Cuti, izin & sakit**: pilih orang dan tanggalnya. Cuti mengurangi jatah, hari libur tidak dihitung.
+4. **Absen hari ini**: yang sudah waktunya masuk terisi "Hadir" dengan jam menurut jadwal, tinggal ubah yang berbeda. Buka lagi saat toko tutup untuk mengisi jam pulang.
+
+Jatah cuti awalnya 12 hari per tahun dan bisa diubah per orang di **Operasi > Gaji**, lewat nama karyawannya. Rekap absen, jumlah jam kerja, dan keterlambatan muncul saat gaji dibayar, tetapi potongannya tetap Anda yang menentukan.
 
 ## Perintah
 
@@ -90,6 +101,7 @@ Cadangan juga dibuat otomatis setiap kasir menutup shift.
 - Databasenya SQLite, satu berkas di komputer ini. Migrasinya disiapkan juga untuk PostgreSQL (termasuk Supabase) dan MySQL, tetapi **belum pernah diuji** di sana, dan cadangan bawaan hanya untuk SQLite.
 - `jalankan.bat` memakai server bawaan PHP yang melayani satu permintaan pada satu waktu. Untuk toko dengan banyak perangkat atau akses dari internet, pakai Apache atau hosting dengan HTTPS.
 - Menjual saat internet putus: selama halaman kasir tetap terbuka, penjualan tersimpan di perangkat. Membuka ulang halaman kasir tanpa koneksi hanya bisa lewat HTTPS atau `localhost`, karena aturan browser.
+- Jadwal hanya mencatat satu toko dan satu giliran per orang per hari, dan belum bisa giliran yang melewati tengah malam. Jam kerja dihitung termasuk istirahat. Absen diisi admin atau pemilik; karyawan belum bisa mengabsen sendiri.
 - Efek pembiasan kaca hanya tampil di Chrome dan Edge. Browser lain menampilkan kaca buram biasa.
 - Belum dicoba di HP fisik, baru lewat ukuran layar HP di browser.
 

@@ -24,6 +24,9 @@
       <symbol id="i-toy" viewBox="0 0 24 24"><rect x="3.5" y="12" width="8" height="8" rx="1.5"/><rect x="12.5" y="12" width="8" height="8" rx="1.5"/><rect x="8" y="3.5" width="8" height="8" rx="1.5"/></symbol>
       <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11.500h18a9 9 0 0 1-5.5 8.200h-7A9 9 0 0 1 3 11.500zM9 8c-1.2-1.5 1.2-2.5 0-4.200M14 8c-1.2-1.5 1.2-2.5 0-4.2"/></symbol>
       <symbol id="i-cup" viewBox="0 0 24 24"><path d="M6 8.500h12l-1.5 12h-9zM5 8.500h14M12 8.500L13.5 3H17"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.500h16M8.5 3.500v4M15.5 3.500v4"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
       <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 20.500v-17h12v17M3.5 20.500h17M14.5 12v.5"/></symbol>
     </g>
     <symbol id="i-avatar" viewBox="0 0 52 52"><rect width="52" height="52" fill="#fff" fill-opacity=".18"/><circle cx="26" cy="21" r="8.5" fill="#fff" fill-opacity=".9"/><path d="M9 52c0-11 7.5-17.5 17-17.500S43 41 43 52z" fill="#fff" fill-opacity=".9"/></symbol>

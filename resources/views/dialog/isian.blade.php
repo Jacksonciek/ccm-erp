@@ -6,7 +6,7 @@
 <form id="form" class="db" style="padding:0" method="post" action="{{ $action }}" novalidate @if ($form->live) data-live="{{ $form->live }}" data-info="{{ json_encode($form->data) }}" @endif>
   <input type="hidden" name="_key" value="{{ $key }}">
   @if ($form->intro)<p class="muted">{{ $form->intro }}</p>@endif
-  <div class="fields">@foreach ($form->fields as $f)
+  <div class="fields {{ $form->grid }}">@foreach ($form->fields as $f)
     @if (($f['type'] ?? '') === 'rows')
     <div class="full rows" data-rows="{{ $f['name'] }}" style="--cols:{{ $f['widths'] }}"><div class="rowhead">@foreach ($f['cols'] as $c)<span>{{ $c['label'] }}</span>@endforeach</div>
       <div class="rows" data-lines>@foreach (($f['value'] ?? null) ?: [[]] as $i => $row)<div class="rowline">@foreach ($f['cols'] as $c){{ $control($c, "{$f['name']}[$i][{$c['name']}]", $row[$c['name']] ?? null, true) }}@endforeach<button type="button" class="rm" data-act="rowDel" aria-label="Hapus baris"><x-ikon n="x"/></button></div>@endforeach</div>
